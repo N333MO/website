@@ -1,7 +1,7 @@
 // The "login" is a GitHub token: GitHub itself decides who may change the site.
 // The token is kept in this tab only (sessionStorage) and sent only to api.github.com.
 const $ = s => document.querySelector(s);
-const MAX = 50 * 1024 * 1024;
+const MAX = 95 * 1024 * 1024;
 let cfg, site, screens, pending = {};
 const say = t => $("#status").textContent = t;
 
@@ -47,7 +47,7 @@ function render() {
     const input = el("input", {type:"file", accept:"video/mp4,video/webm"});
     input.onchange = () => {
       const f = input.files[0]; if (!f) return;
-      if (f.size > MAX) { input.value = ""; return say(`${f.name} is over 50 MB. Compress it first.`); }
+      if (f.size > MAX) { input.value = ""; return say(`${f.name} is over 95 MB. Compress it first.`); }
       pending[id] = f; now.textContent = f.name + " (not published yet)"; say("");
     };
     const rm = el("button", {type:"button", textContent:"Remove"});
