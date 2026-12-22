@@ -210,10 +210,13 @@ function route() {
   const id = ["play","tapes"].includes(location.hash.slice(1)) ? location.hash.slice(1) : "title";
   document.querySelectorAll(".view").forEach(v => v.hidden = v.id !== id);
   Object.keys(tv).forEach(apply);
-  const clip = $("#play .backdrop");
-  if (id === "play" && !still) clip.play().catch(()=>{}); else clip.pause();
+  const clip = $("#play video.backdrop");   // may be absent
+  if (id === "play" && !still) clip?.play().catch(()=>{}); else clip?.pause();
   if (id === "play") layoutPlay();
-  if (id === "tapes") layoutScreens();
+  if (id === "tapes") {
+    layoutScreens();
+    const sc = $(".scroller"); sc.scrollLeft = (sc.scrollWidth - sc.clientWidth) / 2;
+  }
   if (still) animate(performance.now());
 }
 addEventListener("hashchange", () => { $("#zoom").close(); route(); });

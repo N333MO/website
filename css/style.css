@@ -90,3 +90,17 @@ dialog button{position:absolute;right:0;top:calc(100% + 24px);background:#eee;bo
 .panel button{background:#e6e8e6;color:#111;border:0;padding:7px 10px;font:12px Michroma,sans-serif;cursor:pointer}
 .panel input{width:110px;accent-color:#e6e8e6}
 .screen canvas.bars{filter:none}
+
+/* pixel cursor everywhere */
+*,*::before,*::after{cursor:url(../assets/cursor.png) 0 0,auto !important}
+#sfx{position:fixed;z-index:55;left:16px;top:14px;background:rgba(14,16,17,.82);color:#eee;border:1px solid #777;padding:6px 10px;font:12px "Special Elite",monospace}
+
+/* phones: compact controls in one strip above the back button */
+@media (max-width:760px){
+  .panel{left:8px;right:8px;bottom:70px;max-width:none;justify-content:center;padding:6px;gap:5px;font-size:12px}
+  .panel .ctl{gap:5px;justify-content:center}
+  .panel button{padding:6px 8px;font-size:10px}
+  .panel input{width:80px}
+  #tvname{width:100%;text-align:center}
+  #tvname::after{content:" · swipe to see more TVs"}
+}
