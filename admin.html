@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Nemo // config</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101213;color:#dfe1df;font:15px/1.5 ui-monospace,Menlo,Consolas,monospace}
+main{max-width:860px;margin:auto;padding:28px 18px 80px}
+h1{letter-spacing:.2em;font-size:22px}h2{font-size:15px;letter-spacing:.2em;border-bottom:1px solid #444;padding-bottom:6px;margin-top:34px}
+a{color:#fff}
+label{display:block;margin:10px 0}
+input{width:100%;background:#1b1e20;border:1px solid #454a4d;color:#fff;padding:9px;font:inherit}
+button{background:#e6e8e6;color:#111;border:0;padding:10px 18px;font:inherit;cursor:pointer}
+button:disabled{opacity:.4;cursor:wait}
+.map{position:relative}.map img{width:100%;display:block}
+.map b{position:absolute;transform:translate(-50%,-50%);background:#fff;color:#000;padding:2px 10px}
+.row{display:grid;gap:8px;align-items:center;margin:8px 0;padding:8px;background:#181a1c}
+.vid{grid-template-columns:34px 1fr 1fr auto}
+.lnk{grid-template-columns:1fr 1fr 2fr auto}
+@media(max-width:640px){.vid,.lnk{grid-template-columns:1fr}}
+#status{white-space:pre-wrap;margin-top:14px}
+.note{color:#9a9f9e;font-size:13px}
+</style>
+</head>
+<body>
+<main>
+<h1>CONFIG</h1>
+<p><a href="index.html">&larr; back to site</a></p>
+
+<form id="login">
+  <p>Sign in with a GitHub <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">fine-grained token</a>.
+  Give it access to <em>only</em> this site's repository, with <em>Contents: Read and write</em>.</p>
+  <label>GitHub username <input id="owner" required autocomplete="username"></label>
+  <label>Repository name <input id="repo" required></label>
+  <label>Branch <input id="branch" value="main" required></label>
+  <label>Token <input id="token" type="password" required autocomplete="current-password"></label>
+  <button>Sign in</button>
+</form>
+
+<div id="panel" hidden>
+  <h2>TELEVISIONS</h2>
+  <div class="map" id="map"><img src="assets/tvwall.jpg" alt="Screen numbers"></div>
+  <div id="videos"></div>
+  <p class="note">MP4 (H.264) works everywhere. Keep each file under 50 MB. Everything you publish is public.</p>
+  <h2>LINKS</h2>
+  <div id="links"></div>
+  <p><button id="add" type="button">+ add link</button></p>
+  <h2></h2>
+  <button id="save" type="button">Publish changes</button>
+  <button id="out" type="button">Sign out</button>
+</div>
+<div id="status" role="status"></div>
+</main>
+<script src="js/admin.js"></script>
+</body>
+</html>

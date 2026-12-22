@@ -1,0 +1,25 @@
+{
+  "links": [
+    {
+      "label": "TWITTER",
+      "sub": "posts and noise",
+      "url": "https://x.com/N333MO_"
+    },
+    {
+      "label": "LETTERBOXD",
+      "sub": "films I've logged",
+      "url": "https://letterboxd.com/injury/"
+    },
+    {
+      "label": "STEAM",
+      "sub": "what I'm playing",
+      "url": "https://steamcommunity.com/id/n333mo/"
+    },
+    {
+      "label": "TWITCH",
+      "sub": "live streams",
+      "url": "https://www.twitch.tv/nem0"
+    }
+  ],
+  "videos": {}
+}
